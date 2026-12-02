@@ -1,0 +1,29 @@
+arm,role,architecture,accuracy,macro_f1,parameters,source
+A,primary,patch ViT,0.951604938271605,0.9493566581352604,564490,project_audit_42/metrics.csv
+B,primary,LSEVGG + GAP,0.9780246913580248,0.9776049039041868,254246,project_audit_42/metrics.csv
+C,primary,aligned convolution and patch embeddings,0.9777777777777776,0.9770756642660874,817190,project_audit_42/metrics.csv
+D,structural control,no 2D position embedding,0.9753086419753086,0.9746145314811441,808998,D_42/predictions.csv
+E,structural control,broadcast average local grid,0.9750617283950618,0.9743117744988712,817190,E_42/predictions.csv
+F,structural control,2 transformer layers,0.9750617283950618,0.974479790364225,552230,compact/F_42/predictions.csv
+G,structural control,CNN with 192-channel last stage,0.9760493827160494,0.9755269376526028,174690,lightweight/G_42/predictions.csv
+I,structural control,serial convolution tokenizer,0.9548148148148148,0.9527755592073716,246958,serial/I_42/predictions.csv
+R,primary,C + robust fine-tuning,0.977283950617284,0.976471606463298,817190,project_audit_42/metrics.csv
+standard,primary,R + last-block CLS adaptation,0.971851851851852,0.970731211306887,817190,consensus_42/metrics.csv
+consensus,primary,R + support-weighted CLS attention,0.9760493827160494,0.9752663116291024,817194,consensus_42/metrics.csv
+Dist,structural control,distance bias from random initialization,0.9758024691358024,0.974780426724288,817286,project_audit_42/metrics.csv
+H,incomplete pilot,narrow CNN and 2-layer ViT,,,342466,narrow/H_42/validation.csv
+J,exploratory,depthwise convolution in transformer FFN; optimizer restarted,0.9758024691358024,0.9752172731700308,827430,spatial_resumed/comparison.csv
+K,exploratory,local classifier,0.9681481481481482,0.9671027429842728,818736,readout_42/comparison.csv
+L,exploratory,confidence-gated local classifier,0.9782716049382716,0.9776459242768964,818736,calibrated_readout_42/comparison.csv
+M,exploratory,mean patch readout,0.9777777777777776,0.9770756642660874,818865,patch_readout_42/test.csv
+N,exploratory,attention patch readout,0.9777777777777776,0.9770756642660874,818993,patch_readout_42/test.csv
+O,exploratory,patch repair + L,0.9782716049382716,0.9776459242768964,818736,patch_readout_42/repair.csv
+P,exploratory,patch repair + L,0.9782716049382716,0.9776459242768964,818736,patch_readout_42/repair.csv
+Q,exploratory,robust teacher fine-tuning / validation blends,0.9777777777777776,0.9770756642660874,817190,patch_readout_42/Q_test.csv
+Q-blend,exploratory,robust teacher fine-tuning / validation blends,0.9782716049382716,0.977619890780302,817190,patch_readout_42/Q_test.csv
+Q-full-step,exploratory,robust teacher fine-tuning / validation blends,0.9753086419753086,0.9744693592750968,817190,patch_readout_42/Q_test.csv
+pyramid,exploratory,pool after layer 2,0.974567901234568,0.9736884822008623,817190,hierarchy_42/hierarchy_test.csv
+regional,exploratory,regional memory,0.974320987654321,0.9735688332094842,817190,hierarchy_42/hierarchy_test.csv
+distance,exploratory,distance bias after robust warm start,0.9780246913580248,0.9771966938707204,817286,distance_42/distance_test.csv
+equal,three-model ensemble,B + C + J,0.9832098765432099,0.9827975026160708,1898866,fusion_42/test.csv
+gate,three-model ensemble,B + C + J,0.9829629629629629,0.9824652365960308,1898887,fusion_42/test.csv

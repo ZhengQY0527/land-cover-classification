@@ -31,9 +31,18 @@ def direction(frame,a,b):
 
 
 def compare(args,info,fingerprint):
-    val = pd.concat([pd.read_csv(args.out/f'A_{s}'/'validation.csv') for s in args.seeds])
     veg = ['AnnualCrop','PermanentCrop','Pasture','HerbaceousVegetation']
-    pair = max(itertools.combinations(veg,2),key=lambda ab:direction(val,*ab)[1]+direction(val,*reversed(ab))[1])
+    reference = [args.out/f'A_{s}' for s in args.seeds]
+    pair = ('PermanentCrop','HerbaceousVegetation')
+    source = 'prespecified vegetation pair'
+    if all((folder/'validation.csv').is_file() for folder in reference):
+        for folder in reference:
+            if json.loads((folder/'metrics.json').read_text())['manifest'] != fingerprint:
+                raise ValueError('Reference validation split mismatch')
+        val = pd.concat([pd.read_csv(folder/'validation.csv') for folder in reference])
+        pair = max(itertools.combinations(veg,2),key=lambda ab:direction(val,*ab)[1]+direction(val,*reversed(ab))[1])
+        source = 'baseline ViT validation'
+    (args.out/'pair_selection.json').write_text(json.dumps(dict(pair=pair,source=source,seeds=args.seeds)),encoding='utf8')
     rows = []
     for seed in args.seeds:
         for group in args.groups:
@@ -53,17 +62,23 @@ def interventions(args,info,fingerprint,seed,pair,device):
     ds = Images(args.data,info,'test')
     subset = [i for i,p in enumerate(ds.paths) if Path(p).parent.name in {'Industrial','Residential',*pair}]
     loader = DataLoader(Subset(ds,subset),batch_size=min(args.batch,32))
-    frames = [pd.read_csv(args.out/f'{g}_{seed}'/'predictions.csv').set_index('path') for g in ('A','C')]
+    # The original five-group paper uses A and C for its intervention panels.
+    groups = (['A','C'] if list(args.groups)==list('ABCDE') else
+              [g for g in args.groups if g not in ('B','G')])
+    if not groups:
+        print('CNN response maps and occlusion: use cnn_occlusion.py --group B or G.')
+        return
+    frames = [pd.read_csv(args.out/f'{g}_{seed}'/'predictions.csv').set_index('path') for g in groups[:2]]
     examples = {}
     for i in subset:
         path = ds.paths[i]
         correct = tuple(f.at[path,'truth']==f.at[path,'prediction'] for f in frames)
-        case = {(False,True):'corrected',(True,False):'regressed',(False,False):'both_wrong'}.get(correct)
+        case = {(False,True):'corrected',(True,False):'regressed',(False,False):'both_wrong',(False,):'incorrect'}.get(correct)
         if case:
             examples.setdefault(case,path)
     rows = []
     accuracy_rows = []
-    for group in ('A','C'):
+    for group in groups:
         totals = {mode: [0, 0] for mode in ('clean','high','low','random')}
         folder = args.out/f'{group}_{seed}'
         ckpt = torch.load(folder/'best.pt',map_location=device,weights_only=True)
@@ -88,15 +103,15 @@ def interventions(args,info,fingerprint,seed,pair,device):
                     mask = torch.zeros_like(rank).scatter_(1,chosen,1).reshape(-1,1,8,8)
                     mask = mask.repeat_interleave(8,2).repeat_interleave(8,3)
                     masked = model(x*(1-mask))
-                    drops.append(logits[idx,y]-masked[idx,y])
                     totals[mode][0] += int((masked.argmax(1)==y).sum())
                     totals[mode][1] += len(y)
+                    drops.append(logits[idx,y]-masked[idx,y])
                     flips.append((masked.argmax(1)!=y).float())
                 drop = torch.stack(drops).mean(0).tolist()
                 flip = torch.stack(flips).mean(0).tolist()
                 for i,path in enumerate(paths):
                     rows.append((group,path,CLASSES[y[i].item()],mode,drop[i],flip[i] if correct[i] else np.nan))
-                    if mode=='high' and path in examples.values():
+                    if mode=='high' and group in groups[:2] and path in examples.values():
                         case = next(k for k,v in examples.items() if v==path)
                         fig,axes = plt.subplots(1,3,figsize=(9,4))
                         img = np.asarray(read_image(args.data/path))

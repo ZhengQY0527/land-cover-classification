@@ -1,0 +1,54 @@
+{
+  "EuroSAT": {
+    "manifest": "86e133b53f5eb8d94424ad2a095d48b91cfca0f709cb4f50a197811a565535eb",
+    "splits": {
+      "train": 18900,
+      "val": 4050,
+      "test": 4050
+    },
+    "prediction_rows_verified": 380700,
+    "checkpoint_hashes": {
+      "A": "c645e71709099bc0edcb3497e46045ac14650b03e40c047d33e904d3775adf17",
+      "B": "a1f023db4766c554ade323a4b7601b9eb659994a318aad3218ecdecaf1b46f76",
+      "C": "dfdd0d428b61cd9f05e2852c43d0016f4dcb99be47055fb27bdb803d6ec6f9f3",
+      "R": "cec8e94701aa1ce28c8aa64c9cffb85c3cf1e602b9b4e12f74de8078c62ad645",
+      "Dist": "700ca7f8f3ce19dd9e8fc6d7960d25d3b9be612dec01d6c6d6fc2206064f2147",
+      "standard": "fabccd0f3180cd31c27027671536a98194d176159e7311ce308d9fe6baa8d8d5",
+      "consensus": "4a260f7577ed12460bad57a01ca5d02b2b7255f7e435a4763ca22e834e8ba29e"
+    }
+  },
+  "EuroSAT-geo": {
+    "manifest": "c77304363f05e230c96725a5daf1610d4ca49cfab0448f43ea4724839d8137a5",
+    "splits": {
+      "train": 19175,
+      "val": 3506,
+      "test": 3674
+    },
+    "prediction_rows_verified": 121242,
+    "checkpoint_hashes": {
+      "R": "a56b0f7bab829e4e7063e4ae7fd5dbfe630e68c55a6a2d27b33820b5b003c686",
+      "standard": "78e01cb1d3abef376728fef9d939edc1bb93478edbe7ea689f230483b85afdd0",
+      "fixed58": "15d4afc5c1d6ee996dfc8fc1309d3a3a13d28a172a29f6697b916f846debd2da"
+    }
+  },
+  "AID": {
+    "manifest": "45c5ef063ff047ef8831011580693c9c1025f89c837815f24d7bc1d36d6a326b",
+    "splits": {
+      "train": 6997,
+      "val": 1498,
+      "test": 1502
+    },
+    "prediction_rows_verified": 148698,
+    "checkpoint_hashes": {
+      "A": "8a7bb6aa03ac24ea4006115fb500706a886a10a5d465423b01b691963b637d10",
+      "B": "f36c4e19a622e2aea471d40f77edbb70475bfeeeda21c95564507061e1bf02a2",
+      "C": "06b24e4edca3d3ba0ebaeb56a186a726c67f6a34bad4dc42e98ca3beceebb03c",
+      "R": "2c027ff5b93db35b4a6fb71891dcd7678de320a8e59691f3c43b601b7532a259",
+      "standard": "86e8306c41457165bd2b086f3a96b357b3460962347afa628f3436e88e5bd7aa",
+      "consensus": "a219e9ca0086389391c3116c1323166d77ce84606604c8c8b177faf2ace518c6",
+      "fixed58": "5f104cd4fbd5779fad1d15a8db6cb4068085c706bd9e49743863a652c4b30ec3",
+      "prior75": "43769da0ce94bf49c3646e8eb8d04c5e23e098e1e10891587429451d5c96792f",
+      "prior_gate_off": "43769da0ce94bf49c3646e8eb8d04c5e23e098e1e10891587429451d5c96792f"
+    }
+  }
+}

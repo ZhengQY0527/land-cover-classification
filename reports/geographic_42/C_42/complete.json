@@ -1,0 +1,1 @@
+{"config": {"seed": 42, "epochs": 100, "batch": 64, "manifest": "c77304363f05e230c96725a5daf1610d4ca49cfab0448f43ea4724839d8137a5", "precision": "torch.bfloat16", "optimizer": "AdamW", "lr": 0.0003}, "best_val_f1": 0.9037780509383069}

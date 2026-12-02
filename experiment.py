@@ -37,14 +37,37 @@ def train(args, group, seed, folder, info, fingerprint, device):
     torch.manual_seed(seed)
     loaders = {s: DataLoader(Images(args.data, info, s), args.batch, shuffle=s=='train',
                              num_workers=args.workers) for s in ('train', 'val', 'test')}
-    model = Classifier(group).to(device)
+    if group == 'distance':
+        # Match both the shared initial weights and the first shuffle of the C run.
+        initial = Classifier('C').state_dict()
+        shuffle_state = torch.get_rng_state()
+        model = Classifier(group)
+        missing, extra = model.load_state_dict(initial, strict=False)
+        assert missing == [f'layers.{i}.distance_bias' for i in range(3)] and not extra
+        torch.set_rng_state(shuffle_state)
+        model.to(device)
+    else:
+        model = Classifier(group).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.0003, weight_decay=.05)
     history = []
     best = -1
     checkpoint = folder/'best.pt'
     folder.mkdir(parents=True, exist_ok=True)
+    last = folder/'last.pt'
+    config = (group, seed, fingerprint, args.batch, args.epochs, args.workers)
+    if args.resumable and last.exists():
+        saved = torch.load(last, map_location='cpu', weights_only=True)
+        if saved['config'] != config:
+            raise ValueError('Resume configuration does not match this run')
+        model.load_state_dict(saved['state'])
+        optimizer.load_state_dict(saved['optimizer'])
+        history, best = saved['history'], saved['best']
+        random.setstate(saved['python_rng'])
+        torch.set_rng_state(saved['torch_rng'])
+        if device == 'cuda':
+            torch.cuda.set_rng_state(saved['cuda_rng'])
     warm = min(5, args.epochs)
-    for epoch in range(args.epochs):
+    for epoch in range(len(history), args.epochs):
         factor = ((epoch+1)/warm if epoch < warm else
                   .5*(1+np.cos(np.pi*(epoch-warm+1)/(args.epochs-warm))))
         optimizer.param_groups[0]['lr'] = .0003 * max(float(factor), .001)
@@ -57,7 +80,7 @@ def train(args, group, seed, folder, info, fingerprint, device):
             optimizer.step()
             total += loss.item()*len(y)
         val = predict(model, loaders['val'], device)
-        metric = score(val)
+        metric = float(score(val))
         history.append(dict(epoch=epoch+1, loss=total/len(loaders['train'].dataset), val_f1=metric))
         print(group, seed, history[-1], flush=True)
         if metric > best:
@@ -66,6 +89,13 @@ def train(args, group, seed, folder, info, fingerprint, device):
             torch.save(dict(state=model.state_dict(), manifest=fingerprint, group=group, seed=seed), tmp)
             tmp.replace(checkpoint)
             val.to_csv(folder/'validation.csv', index=False)
+        if args.resumable:
+            state = dict(config=config, state=model.state_dict(), optimizer=optimizer.state_dict(),
+                         history=history, best=best, python_rng=random.getstate(), torch_rng=torch.get_rng_state(),
+                         cuda_rng=torch.cuda.get_rng_state() if device=='cuda' else None)
+            tmp = last.with_suffix('.tmp')
+            torch.save(state, tmp)
+            tmp.replace(last)
     pd.DataFrame(history).to_csv(folder/'history.csv', index=False)
     model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=True)['state'])
     frame = predict(model, loaders['test'], device)
@@ -83,13 +113,26 @@ def train(args, group, seed, folder, info, fingerprint, device):
                 macro_f1=score(frame), parameters=sum(p.numel() for p in model.parameters()))
 
 
+def refresh_tables(folder, fingerprint):
+    """Rebuild the experiment index from all completed runs on the current split."""
+    rows = []
+    for path in sorted(folder.glob('*_*/metrics.json')):
+        record = json.loads(path.read_text(encoding='utf8'))
+        if record['manifest'] == fingerprint and path.parent.name == f"{record['group']}_{record['seed']}":
+            rows.append(record)
+    df = pd.DataFrame(rows).sort_values(['group','seed'])
+    df.to_csv(folder/'runs.csv', index=False)
+    df.groupby(['group','epochs','batch'])[['accuracy','macro_f1']].agg(['count','mean','std']).to_csv(folder/'summary.csv')
+
+
 def main():
     base = Path(__file__).resolve().parent
     p = argparse.ArgumentParser()
     p.add_argument('action', choices=['prepare', 'train', 'analyze', 'all'])
     p.add_argument('--data', type=Path, default=base/'data')
     p.add_argument('--out', type=Path, default=base/'results')
-    p.add_argument('--groups', nargs='+', choices=list('ABCDEFGHIJ'), default=list('ABCDE'))
+    p.add_argument('--groups', nargs='+', choices=list('ABCDEFGHIJ')+['distance'], default=list('ABCDE'))
+    p.add_argument('--resumable', action='store_true', help='Save and restore the latest completed training epoch')
     p.add_argument('--seeds', nargs='+', type=int, default=[42, 43, 44])
     p.add_argument('--epochs', type=int, default=100)
     p.add_argument('--batch', type=int, default=64)
@@ -107,17 +150,13 @@ def main():
     fingerprint = hashlib.sha256(manifest.read_bytes()).hexdigest()
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     if args.action in ('train', 'all'):
-        rows = []
         for seed in args.seeds:
             for group in args.groups:
                 folder = args.out/f'{group}_{seed}'
                 result = train(args, group, seed, folder, info, fingerprint, device)
                 result.update(epochs=args.epochs, batch=args.batch, manifest=fingerprint)
                 (folder/'metrics.json').write_text(json.dumps(result), encoding='utf8')
-                rows.append(result)
-        df = pd.DataFrame(rows)
-        df.to_csv(args.out/'runs.csv', index=False)
-        df.groupby('group')[['accuracy','macro_f1']].agg(['mean','std']).to_csv(args.out/'summary.csv')
+        refresh_tables(args.out, fingerprint)
     if args.action in ('analyze', 'all'):
         pair = compare(args, info, fingerprint)
         for seed in args.seeds:

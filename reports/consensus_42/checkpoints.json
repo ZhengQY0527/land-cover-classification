@@ -1,0 +1,29 @@
+{
+  "R": {
+    "epoch": 2,
+    "fraction": 1.0,
+    "origin": "previous_trial",
+    "sha256": "cec8e94701aa1ce28c8aa64c9cffb85c3cf1e602b9b4e12f74de8078c62ad645",
+    "parameters": 817190
+  },
+  "standard": {
+    "epoch": 58,
+    "fraction": 1.0,
+    "origin": "best_eligible_epoch",
+    "sha256": "fabccd0f3180cd31c27027671536a98194d176159e7311ce308d9fe6baa8d8d5",
+    "parameters": 817190
+  },
+  "consensus": {
+    "epoch": 100,
+    "fraction": 0.75,
+    "origin": "final_interpolation",
+    "sha256": "4a260f7577ed12460bad57a01ca5d02b2b7255f7e435a4763ca22e834e8ba29e",
+    "parameters": 817194,
+    "mix": [
+      0.75,
+      0.75,
+      0.75,
+      0.75
+    ]
+  }
+}

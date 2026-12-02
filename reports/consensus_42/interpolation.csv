@@ -1,0 +1,11 @@
+arm,epoch,fraction,origin,eligible,clean,veg_swaps,texture8,texture16,mean8,noise8,score
+standard,58,1.0,best_eligible_epoch,True,3944,20,3832,3466,3900,3869,0.9139135802469136
+standard,100,0.25,final_interpolation,True,3950,22,3779,3106,3902,3886,0.8751358024691359
+standard,100,0.5,final_interpolation,True,3950,21,3808,3206,3909,3883,0.8873086419753086
+standard,100,0.75,final_interpolation,True,3945,19,3828,3332,3906,3882,0.9010864197530863
+standard,100,1.0,final_interpolation,False,3941,23,3836,3480,3901,3866,0.9155185185185186
+consensus,0,1.0,best_eligible_epoch,True,3952,20,3760,3014,3900,3891,0.8647530864197532
+consensus,100,0.25,final_interpolation,True,3952,22,3785,3117,3907,3888,0.876925925925926
+consensus,100,0.5,final_interpolation,True,3950,20,3809,3224,3910,3882,0.8891604938271606
+consensus,100,0.75,final_interpolation,True,3945,19,3834,3359,3912,3882,0.9044197530864199
+consensus,100,1.0,final_interpolation,False,3940,21,3848,3489,3899,3872,0.9174444444444444

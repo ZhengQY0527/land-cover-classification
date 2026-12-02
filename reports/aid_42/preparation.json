@@ -1,0 +1,61 @@
+{
+  "archive": "AID_dataset.zip",
+  "images": 10000,
+  "classes": [
+    "Airport",
+    "BareLand",
+    "BaseballField",
+    "Beach",
+    "Bridge",
+    "Center",
+    "Church",
+    "Commercial",
+    "DenseResidential",
+    "Desert",
+    "Farmland",
+    "Forest",
+    "Industrial",
+    "Meadow",
+    "MediumResidential",
+    "Mountain",
+    "Park",
+    "Parking",
+    "Playground",
+    "Pond",
+    "Port",
+    "RailwayStation",
+    "Resort",
+    "River",
+    "School",
+    "SparseResidential",
+    "Square",
+    "Stadium",
+    "StorageTanks",
+    "Viaduct"
+  ],
+  "source_modes": {
+    "RGB": 10000
+  },
+  "source_sizes": {
+    "600x600": 10000
+  },
+  "splits": {
+    "train": 6997,
+    "test": 1502,
+    "val": 1498,
+    "duplicate": 3
+  },
+  "duplicate_edges": 3,
+  "identical_pixels": 1,
+  "manifest_sha256": "45c5ef063ff047ef8831011580693c9c1025f89c837815f24d7bc1d36d6a326b",
+  "mean": [
+    0.398358218953403,
+    0.4096925048165559,
+    0.3686454583839079
+  ],
+  "std": [
+    0.2019072126003785,
+    0.17778750463392545,
+    0.17588562460726473
+  ]
+}

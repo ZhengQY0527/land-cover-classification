@@ -50,16 +50,24 @@ def prepare(root, output):
 class Images(Dataset):
     def __init__(self, root, info, split):
         self.root, self.info, self.split = root, info, split
-        self.paths = info['splits'][split]
+        self.indices = info['splits'][split]
+        self.pixels = None
+        if 'cache_file' in info:
+            self.pixels = np.load(root/info['cache_file'],mmap_mode='r')
+            self.paths = [info['paths'][i] for i in self.indices]
+        else:
+            self.paths = self.indices
+        self.label_ids = {name:i for i,name in enumerate(info['classes'])}
 
     def __len__(self):
         return len(self.paths)
 
     def __getitem__(self, i):
         path = self.paths[i]
-        x = F.to_tensor(read_image(self.root/path))
+        rgb = read_image(self.root/path) if self.pixels is None else self.pixels[self.indices[i]].copy()
+        x = F.to_tensor(rgb)
         if self.split == 'train':
             if random.random() < .5:
                 x = x.flip([2])
             x = x.rot90(random.randrange(4), [1, 2])
-        return F.normalize(x, self.info['mean'], self.info['std']), CLASSES.index(Path(path).parent.name), path
+        return F.normalize(x, self.info['mean'], self.info['std']), self.label_ids[Path(path).parent.name], path

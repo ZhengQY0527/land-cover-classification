@@ -1,0 +1,18 @@
+{
+  "selected": "R",
+  "initial": {
+    "clean": 3158,
+    "veg_swaps": 149,
+    "texture8": 2992,
+    "texture16": 2397,
+    "mean8": 3133,
+    "noise8": 3129,
+    "score": 0.7974044495151169
+  },
+  "best": {
+    "standard": [
+      0.7974044495151169,
+      3158
+    ]
+  }
+}

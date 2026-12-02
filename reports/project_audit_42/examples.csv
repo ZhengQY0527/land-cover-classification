@@ -1,0 +1,4 @@
+case,path,truth,fixed,robust,donor
+rescued,EuroSAT_RGB/Industrial/Industrial_1001.jpg,Industrial,HerbaceousVegetation,Industrial,EuroSAT_RGB/SeaLake/SeaLake_166.jpg
+regressed,EuroSAT_RGB/HerbaceousVegetation/HerbaceousVegetation_1952.jpg,HerbaceousVegetation,HerbaceousVegetation,AnnualCrop,EuroSAT_RGB/AnnualCrop/AnnualCrop_1847.jpg
+both wrong,EuroSAT_RGB/HerbaceousVegetation/HerbaceousVegetation_100.jpg,HerbaceousVegetation,River,PermanentCrop,EuroSAT_RGB/River/River_1576.jpg

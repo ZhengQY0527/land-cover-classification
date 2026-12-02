@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "epochs": 100,
+  "views": [
+    "clean",
+    "texture8",
+    "texture16",
+    "mean8",
+    "noise8"
+  ],
+  "batch": 384,
+  "manifest": "45c5ef063ff047ef8831011580693c9c1025f89c837815f24d7bc1d36d6a326b",
+  "source_sha256": "2c027ff5b93db35b4a6fb71891dcd7678de320a8e59691f3c43b601b7532a259",
+  "selection": "Tolerances in order: clean losses, additional focus-class swaps, mean/noise losses each. Score weights .4/.3/.15/.15 for texture25/texture12.5/mean12.5/noise12.5. Require +0.20pp versus R.",
+  "arms": [
+    "standard",
+    "consensus"
+  ],
+  "validation_tolerances": [
+    3,
+    1,
+    11
+  ],
+  "focus_families": [
+    [
+      "DenseResidential",
+      "MediumResidential",
+      "SparseResidential"
+    ],
+    [
+      "Industrial",
+      "Commercial"
+    ]
+  ]
+}

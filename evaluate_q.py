@@ -11,15 +11,48 @@ from patch_readout_trial import ROOT,RESULTS,OUT,Classifier,block,masked
 
 @torch.no_grad()
 def main():
+    import argparse
+    parser=argparse.ArgumentParser()
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--hierarchy", action="store_true")
+    modes.add_argument("--distance", action="store_true")
+    modes.add_argument("--full-distance", action="store_true")
+    args=parser.parse_args()
+    hierarchy=args.hierarchy
+    prefix="distance" if args.distance else ("hierarchy" if hierarchy else "Q")
+    dest=RESULTS/f"{prefix}_42" if hierarchy or args.distance else OUT
+    if args.full_distance:
+        dest=RESULTS/"distance_full_100"
+        prefix="full_distance"
     raw=(RESULTS/"manifest.json").read_bytes()
     ds=Images(ROOT/"data",json.loads(raw),"test")
     models={}
-    for name,path in [("C",RESULTS/"C_42/best.pt"),("Q",OUT/"Q.pt"),
-                      ("Q-blend",OUT/"Q_blend.pt"),("Q-full-step",OUT/"Q_full_step.pt")]:
+    runs=[("C","C",RESULTS/"C_42/best.pt"),("Q","C",OUT/"Q.pt"),
+          ("Q-blend","C",OUT/"Q_blend.pt"),("Q-full-step","C",OUT/"Q_full_step.pt")]
+    if hierarchy:
+        runs=[(g,g,RESULTS/f"{g}_42/best.pt") for g in ("A","B","C")]
+        runs.extend([(g,"C" if g=="control" else g,dest/f"{g}.pt")
+                     for g in ("control","pyramid","regional")])
+        val=pd.concat([pd.read_csv(dest/p) for p in ("validation.csv","validation_regional.csv")])
+        val=val[val.group!="control"].copy()
+        val["total"]=val.clean_hits+val.block_hits
+        winner=val.sort_values(["total","clean_hits"],ascending=False).iloc[0]
+        (dest/"selection.json").write_text(json.dumps(dict(group=winner.group,epoch=int(winner.epoch),
+            clean=int(winner.clean_hits),block=int(winner.block_hits))))
+    if args.distance:
+        runs=[("C","C",RESULTS/"C_42/best.pt"),("control","C",dest/"control.pt"),
+              ("distance","distance",dest/"distance_inference.pt"),("bias_off","distance",dest/"distance_inference.pt")]
+    if args.full_distance:
+        runs=[("C","C",RESULTS/"C_42/best.pt"),("distance","distance",dest/"distance_42/best.pt"),
+              ("bias_off","distance",dest/"distance_42/best.pt")]
+    for name,group,path in runs:
         ck=torch.load(path,map_location="cpu",weights_only=True)
         assert ck["manifest"]==hashlib.sha256(raw).hexdigest()
-        model=Classifier("C").cuda().eval()
+        model=Classifier(group).cuda().eval()
         model.load_state_dict(ck["state"])
+        if name=="bias_off":
+            for layer in model.layers[:-1]:
+                layer.distance_bias.zero_()
         models[name]=model
     rows=[]
     def predict(x,y,paths,mode,rep=0):
@@ -51,15 +84,15 @@ def main():
         for rep in range(20):
             predict(masked(x,torch.rand(len(y),64,generator=rng).cuda()),y,paths,"random",rep)
     df=pd.DataFrame(rows,columns=["path","truth","group","condition","rep","prediction"])
-    df.to_csv(OUT/"Q_predictions.csv",index=False)
+    df.to_csv(dest/f"{prefix}_predictions.csv",index=False)
     results=[]
     for (g,c),d in df.groupby(["group","condition"]):
         hits=d.truth==d.prediction
         results.append([g,c,len(d),hits.sum(),hits.mean(),f1_score(d.truth,d.prediction,average="macro",labels=sorted(d.truth.unique()))])
         if g!="C" and c in ("clean","block"):
-            pd.DataFrame(confusion_matrix(d.truth,d.prediction),index=CLASSES,columns=CLASSES).to_csv(OUT/f"{g}_{c}_confusion.csv")
+            pd.DataFrame(confusion_matrix(d.truth,d.prediction),index=CLASSES,columns=CLASSES).to_csv(dest/f"{g}_{c}_confusion.csv")
     table=pd.DataFrame(results,columns=["group","condition","count","correct","accuracy","macro_f1"])
-    table.to_csv(OUT/"Q_test.csv",index=False)
+    table.to_csv(dest/f"{prefix}_test.csv",index=False)
     print(table)
 
 

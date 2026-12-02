@@ -1,0 +1,23 @@
+[
+  [
+    "EuroSAT_RGB/HerbaceousVegetation/HerbaceousVegetation_1262.jpg",
+    "HerbaceousVegetation",
+    "HerbaceousVegetation",
+    "PermanentCrop",
+    "HerbaceousVegetation"
+  ],
+  [
+    "AID/Commercial/commercial_119.jpg",
+    "Commercial",
+    "Commercial",
+    "DenseResidential",
+    "Commercial"
+  ],
+  [
+    "AID/Port/port_162.jpg",
+    "Port",
+    "Bridge",
+    "Port",
+    "Port"
+  ]
+]

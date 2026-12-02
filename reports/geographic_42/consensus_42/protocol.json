@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "epochs": 100,
+  "views": [
+    "clean",
+    "texture8",
+    "texture16",
+    "mean8",
+    "noise8"
+  ],
+  "batch": 384,
+  "manifest": "c77304363f05e230c96725a5daf1610d4ca49cfab0448f43ea4724839d8137a5",
+  "source_sha256": "a56b0f7bab829e4e7063e4ae7fd5dbfe630e68c55a6a2d27b33820b5b003c686",
+  "selection": "Tolerances in order: clean losses, additional vegetation swaps, mean/noise losses each. Score weights .4/.3/.15/.15 for texture25/texture12.5/mean12.5/noise12.5. Require +0.20pp versus R.",
+  "arms": [
+    "standard"
+  ],
+  "validation_tolerances": [
+    7,
+    3,
+    26
+  ]
+}

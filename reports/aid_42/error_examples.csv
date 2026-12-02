@@ -1,0 +1,4 @@
+arm,path,truth,prediction,direction_count
+consensus,AID/Port/port_162.jpg,Port,Bridge,7
+consensus,AID/Resort/resort_129.jpg,Resort,School,6
+consensus,AID/Airport/airport_130.jpg,Airport,Viaduct,5

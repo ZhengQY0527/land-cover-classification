@@ -1,0 +1,158 @@
+{
+  "eurosat-standard": {
+    "weight": "eurosat-standard.pt",
+    "sha256": "fabccd0f3180cd31c27027671536a98194d176159e7311ce308d9fe6baa8d8d5",
+    "manifest": "86e133b53f5eb8d94424ad2a095d48b91cfca0f709cb4f50a197811a565535eb",
+    "group": "cls_only",
+    "classes": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "mean": [
+      0.34382711257245974,
+      0.37999470544872843,
+      0.407612037016773
+    ],
+    "std": [
+      0.2024812322869257,
+      0.1369397151400805,
+      0.11561262488623912
+    ],
+    "resize": "native64"
+  },
+  "eurosat-geo-r": {
+    "weight": "eurosat-geo-r.pt",
+    "sha256": "a56b0f7bab829e4e7063e4ae7fd5dbfe630e68c55a6a2d27b33820b5b003c686",
+    "manifest": "c77304363f05e230c96725a5daf1610d4ca49cfab0448f43ea4724839d8137a5",
+    "group": "C",
+    "classes": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "mean": [
+      0.3397523081296975,
+      0.37722884990860694,
+      0.405669023378582
+    ],
+    "std": [
+      0.19876083702462635,
+      0.13423128248012942,
+      0.11308540334646376
+    ],
+    "resize": "native64"
+  },
+  "aid-consensus": {
+    "weight": "aid-consensus.pt",
+    "sha256": "a219e9ca0086389391c3116c1323166d77ce84606604c8c8b177faf2ace518c6",
+    "manifest": "45c5ef063ff047ef8831011580693c9c1025f89c837815f24d7bc1d36d6a326b",
+    "group": "consensus",
+    "classes": [
+      "Airport",
+      "BareLand",
+      "BaseballField",
+      "Beach",
+      "Bridge",
+      "Center",
+      "Church",
+      "Commercial",
+      "DenseResidential",
+      "Desert",
+      "Farmland",
+      "Forest",
+      "Industrial",
+      "Meadow",
+      "MediumResidential",
+      "Mountain",
+      "Park",
+      "Parking",
+      "Playground",
+      "Pond",
+      "Port",
+      "RailwayStation",
+      "Resort",
+      "River",
+      "School",
+      "SparseResidential",
+      "Square",
+      "Stadium",
+      "StorageTanks",
+      "Viaduct"
+    ],
+    "mean": [
+      0.398358218953403,
+      0.4096925048165559,
+      0.3686454583839079
+    ],
+    "std": [
+      0.2019072126003785,
+      0.17778750463392545,
+      0.17588562460726473
+    ],
+    "resize": "lanczos"
+  },
+  "aid-cnn": {
+    "weight": "aid-cnn.pt",
+    "sha256": "f36c4e19a622e2aea471d40f77edbb70475bfeeeda21c95564507061e1bf02a2",
+    "manifest": "45c5ef063ff047ef8831011580693c9c1025f89c837815f24d7bc1d36d6a326b",
+    "group": "B",
+    "classes": [
+      "Airport",
+      "BareLand",
+      "BaseballField",
+      "Beach",
+      "Bridge",
+      "Center",
+      "Church",
+      "Commercial",
+      "DenseResidential",
+      "Desert",
+      "Farmland",
+      "Forest",
+      "Industrial",
+      "Meadow",
+      "MediumResidential",
+      "Mountain",
+      "Park",
+      "Parking",
+      "Playground",
+      "Pond",
+      "Port",
+      "RailwayStation",
+      "Resort",
+      "River",
+      "School",
+      "SparseResidential",
+      "Square",
+      "Stadium",
+      "StorageTanks",
+      "Viaduct"
+    ],
+    "mean": [
+      0.398358218953403,
+      0.4096925048165559,
+      0.3686454583839079
+    ],
+    "std": [
+      0.2019072126003785,
+      0.17778750463392545,
+      0.17588562460726473
+    ],
+    "resize": "lanczos"
+  }
+}

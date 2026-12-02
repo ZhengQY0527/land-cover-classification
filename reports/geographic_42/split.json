@@ -1,0 +1,26 @@
+{
+  "index_source": "https://github.com/pappoja/eurosat/blob/main/data/csv_data/dataset_index.csv",
+  "index_sha256": "7360cad0abf858d08c6e3688f98bd6257da38dc61a3923b786c25a91e406cc96",
+  "manifest_sha256": "c77304363f05e230c96725a5daf1610d4ca49cfab0448f43ea4724839d8137a5",
+  "seed": 42,
+  "block_km": 100,
+  "edge_buffer_km": 5,
+  "minimum_center_km": {
+    "train_val": 5.032746325035408,
+    "train_test": 5.001989424477518,
+    "val_test": 5.226183964442263
+  },
+  "matched": 27000,
+  "unmatched": 0,
+  "counts": {
+    "train": 19175,
+    "test": 3674,
+    "val": 3506,
+    "buffer": 645
+  },
+  "blocks": {
+    "test": 64,
+    "train": 245,
+    "val": 47
+  }
+}

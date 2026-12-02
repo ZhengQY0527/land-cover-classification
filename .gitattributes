@@ -1,0 +1,5 @@
+# Checkpoints and split manifests are verified by their exact SHA-256 bytes.
+release_models/*.pt binary
+reports/manifest.json -text
+reports/aid_42/manifest.json -text
+reports/geographic_42/manifest.json -text

@@ -1,0 +1,9 @@
+epoch,group,clean_hits,block_hits
+0,control,3939,3847
+0,pyramid,3908,3798
+1,control,3946,3852
+1,pyramid,3936,3826
+2,control,3947,3869
+2,pyramid,3936,3856
+3,control,3941,3884
+3,pyramid,3934,3872

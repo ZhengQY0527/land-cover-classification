@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "epochs": 100,
+  "views": [
+    "clean",
+    "texture8",
+    "texture16",
+    "mean8",
+    "noise8"
+  ],
+  "batch": 384,
+  "manifest": "86e133b53f5eb8d94424ad2a095d48b91cfca0f709cb4f50a197811a565535eb",
+  "source_sha256": "cec8e94701aa1ce28c8aa64c9cffb85c3cf1e602b9b4e12f74de8078c62ad645",
+  "selection": "clean loss <=8 images, paired vegetation errors <=+3, mean/noise losses <=30 images; score weights texture25/12.5,mean12.5,noise12.5 = .4,.3,.15,.15; require 0.20pp for additional complexity"
+}

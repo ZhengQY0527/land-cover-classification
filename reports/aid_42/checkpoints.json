@@ -1,0 +1,83 @@
+{
+  "A": {
+    "path": "A_42/best.pt",
+    "sha256": "8a7bb6aa03ac24ea4006115fb500706a886a10a5d465423b01b691963b637d10",
+    "epoch": 80,
+    "fraction": 1.0,
+    "parameters": 567070
+  },
+  "B": {
+    "path": "B_42/best.pt",
+    "sha256": "f36c4e19a622e2aea471d40f77edbb70475bfeeeda21c95564507061e1bf02a2",
+    "epoch": 84,
+    "fraction": 1.0,
+    "parameters": 256826
+  },
+  "C": {
+    "path": "C_42/best.pt",
+    "sha256": "06b24e4edca3d3ba0ebaeb56a186a726c67f6a34bad4dc42e98ca3beceebb03c",
+    "epoch": 75,
+    "fraction": 1.0,
+    "parameters": 819770
+  },
+  "R": {
+    "path": "distance_42/control.pt",
+    "sha256": "2c027ff5b93db35b4a6fb71891dcd7678de320a8e59691f3c43b601b7532a259",
+    "epoch": 3,
+    "fraction": 1.0,
+    "parameters": 819770
+  },
+  "standard": {
+    "path": "consensus_42/standard_validated.pt",
+    "sha256": "86e8306c41457165bd2b086f3a96b357b3460962347afa628f3436e88e5bd7aa",
+    "epoch": 85,
+    "fraction": 1.0,
+    "parameters": 819770
+  },
+  "consensus": {
+    "path": "consensus_42/consensus_validated.pt",
+    "sha256": "a219e9ca0086389391c3116c1323166d77ce84606604c8c8b177faf2ace518c6",
+    "epoch": 85,
+    "fraction": 1.0,
+    "parameters": 819774,
+    "consensus_mix": [
+      1.0,
+      1.0,
+      1.0,
+      0.9989016056060791
+    ]
+  },
+  "fixed58": {
+    "path": "consensus_42/standard_locked58.pt",
+    "sha256": "5f104cd4fbd5779fad1d15a8db6cb4068085c706bd9e49743863a652c4b30ec3",
+    "epoch": 58,
+    "fraction": 1.0,
+    "parameters": 819770
+  },
+  "prior75": {
+    "path": "consensus_42/consensus_prior.pt",
+    "sha256": "43769da0ce94bf49c3646e8eb8d04c5e23e098e1e10891587429451d5c96792f",
+    "epoch": 100,
+    "fraction": 0.75,
+    "parameters": 819774,
+    "consensus_mix": [
+      0.7489974498748779,
+      0.75,
+      0.75,
+      0.75
+    ]
+  },
+  "prior_gate_off": {
+    "path": "consensus_42/consensus_prior.pt",
+    "sha256": "43769da0ce94bf49c3646e8eb8d04c5e23e098e1e10891587429451d5c96792f",
+    "epoch": 100,
+    "fraction": 0.75,
+    "parameters": 819774,
+    "consensus_mix": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

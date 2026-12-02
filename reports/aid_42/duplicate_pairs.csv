@@ -1,0 +1,4 @@
+id,matched_id,method,hash_distance,mae_0_255
+3948,3946,exact,0,0.0
+6825,6753,perceptual,0,0.3102213541666667
+7190,7176,perceptual,0,4.238932291666667

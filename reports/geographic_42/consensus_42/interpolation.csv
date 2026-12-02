@@ -1,0 +1,6 @@
+arm,epoch,fraction,origin,eligible,clean,veg_swaps,texture8,texture16,mean8,noise8,score
+standard,0,1.0,best_eligible_epoch,True,3158,149,2992,2397,3133,3129,0.7974044495151169
+standard,100,0.25,final_interpolation,False,3143,159,2996,2469,3126,3123,0.805405019965773
+standard,100,0.5,final_interpolation,False,3128,169,3007,2549,3112,3113,0.8144466628636623
+standard,100,0.75,final_interpolation,False,3096,183,3003,2637,3085,3094,0.8221762692527096
+standard,100,1.0,final_interpolation,False,3041,212,2973,2686,3032,3049,0.8210068454078723

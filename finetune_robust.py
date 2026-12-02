@@ -2,12 +2,13 @@
 import hashlib
 import json
 import random
+from pathlib import Path
 import pandas as pd
 import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 from data import Images
-from patch_readout_trial import ROOT,RESULTS,OUT,block,masked
+from patch_readout_trial import ROOT,RESULTS,block,masked
 from models import Classifier
 
 
@@ -15,18 +16,25 @@ def main():
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument("--interpolate",action="store_true")
-    interpolate=parser.parse_args().interpolate
-    OUT.mkdir(parents=True, exist_ok=True)
+    parser.add_argument("--results",type=Path,default=RESULTS)
+    parser.add_argument("--matched-backbone",choices=["B","C"],help="Paired controls with a common data RNG after model construction")
+    args=parser.parse_args()
+    interpolate=args.interpolate
+    results=args.results
+    output=results/"patch_readout_42"
+    output.mkdir(exist_ok=True)
     torch.manual_seed(42)
     random.seed(42)
     torch.set_num_threads(3)
-    raw=(RESULTS/"manifest.json").read_bytes()
+    raw=(results/"manifest.json").read_bytes()
     info=json.loads(raw)
     digest=hashlib.sha256(raw).hexdigest()
-    ck=torch.load(RESULTS/"C_42/best.pt",map_location="cpu",weights_only=True)
+    group=args.matched_backbone or "C"
+    ck=torch.load(results/f"{group}_42/best.pt",map_location="cpu",weights_only=True)
     assert ck["manifest"]==digest
-    model=Classifier("C").cuda().eval()
+    model=Classifier(group,num_classes=len(info['classes'])).cuda().eval()
     model.load_state_dict(ck["state"])
+    if args.matched_backbone: torch.manual_seed(42)
     sets={}
     for split in ("train","val"):
         features=[]
@@ -46,7 +54,7 @@ def main():
     clean_min=int((vt.argmax(1)[clean]==vy[clean]).sum())
     opt=torch.optim.AdamW(model.parameters(),lr=3e-5,weight_decay=.01)
     records=[]
-    dest=OUT/("Q_blend.pt" if interpolate else "Q.pt")
+    dest=output/("Q_blend.pt" if interpolate else "Q.pt")
     best=(-1,-1)
     for epoch in range(2 if interpolate else 6):
         if epoch:
@@ -91,11 +99,11 @@ def main():
                     a,b=int(hit[clean].sum()),int(hit[~clean].sum())
                     blends.append([alpha,a,b])
                     if alpha==1.:
-                        torch.save(dict(state=model.state_dict(),manifest=digest,epoch=1),OUT/"Q_full_step.pt")
+                        torch.save(dict(group=group,state=model.state_dict(),manifest=digest,epoch=1),output/"Q_full_step.pt")
                     if a>=clean_min and (b,a)>=best:
                         best=(b,a)
                         torch.save(dict(state=model.state_dict(),manifest=digest,alpha=alpha),dest)
-                pd.DataFrame(blends,columns=["alpha","clean","block"]).to_csv(OUT/"Q_blend_validation.csv",index=False)
+                pd.DataFrame(blends,columns=["alpha","clean","block"]).to_csv(output/"Q_blend_validation.csv",index=False)
                 print(blends,flush=True)
                 break
             pred=torch.cat([model(chunk.cuda().float()).argmax(1).cpu() for chunk in vi.split(96)])
@@ -104,10 +112,10 @@ def main():
             records.append([epoch,a,b])
             if a>=clean_min and (b,a)>best:
                 best=(b,a)
-                torch.save(dict(group="C",state=model.state_dict(),manifest=digest,epoch=epoch),dest)
+                torch.save(dict(group=group,state=model.state_dict(),manifest=digest,epoch=epoch),dest)
             print(epoch,a,b,flush=True)
             if not interpolate:
-                pd.DataFrame(records,columns=["epoch","clean","block"]).to_csv(OUT/"Q_validation.csv",index=False)
+                pd.DataFrame(records,columns=["epoch","clean","block"]).to_csv(output/"Q_validation.csv",index=False)
     print("selected",best,flush=True)
 
 

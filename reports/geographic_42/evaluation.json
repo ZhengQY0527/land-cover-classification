@@ -1,0 +1,26 @@
+{
+  "selection": {
+    "selected": "R",
+    "validation_score": 0.7974044495151169
+  },
+  "weights": {
+    "R": {
+      "epoch": 2,
+      "fraction": 1,
+      "sha256": "a56b0f7bab829e4e7063e4ae7fd5dbfe630e68c55a6a2d27b33820b5b003c686"
+    },
+    "standard": {
+      "epoch": 0,
+      "fraction": 1.0,
+      "sha256": "78e01cb1d3abef376728fef9d939edc1bb93478edbe7ea689f230483b85afdd0"
+    },
+    "fixed58": {
+      "epoch": 58,
+      "fraction": 1,
+      "sha256": "15d4afc5c1d6ee996dfc8fc1309d3a3a13d28a172a29f6697b916f846debd2da"
+    }
+  },
+  "manifest": "c77304363f05e230c96725a5daf1610d4ca49cfab0448f43ea4724839d8137a5",
+  "bootstrap": "10,000 paired resamples of complete geographic test blocks",
+  "image_predictions": 121242
+}

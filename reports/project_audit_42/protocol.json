@@ -1,0 +1,31 @@
+{
+  "manifest": "86e133b53f5eb8d94424ad2a095d48b91cfca0f709cb4f50a197811a565535eb",
+  "torch": "2.3.0+cu121",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "batch": 64,
+  "seed": 42,
+  "cudnn_tf32_default": true,
+  "matmul_tf32_default": false,
+  "checkpoints": {
+    "A": {
+      "path": "A_42/best.pt",
+      "sha256": "c645e71709099bc0edcb3497e46045ac14650b03e40c047d33e904d3775adf17"
+    },
+    "B": {
+      "path": "B_42/best.pt",
+      "sha256": "a1f023db4766c554ade323a4b7601b9eb659994a318aad3218ecdecaf1b46f76"
+    },
+    "C": {
+      "path": "C_42/best.pt",
+      "sha256": "dfdd0d428b61cd9f05e2852c43d0016f4dcb99be47055fb27bdb803d6ec6f9f3"
+    },
+    "R": {
+      "path": "distance_42/control.pt",
+      "sha256": "cec8e94701aa1ce28c8aa64c9cffb85c3cf1e602b9b4e12f74de8078c62ad645"
+    },
+    "Dist": {
+      "path": "distance_full_100/distance_42/best.pt",
+      "sha256": "700ca7f8f3ce19dd9e8fc6d7960d25d3b9be612dec01d6c6d6fc2206064f2147"
+    }
+  }
+}

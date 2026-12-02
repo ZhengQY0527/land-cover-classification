@@ -1,0 +1,3 @@
+group,changed_val_predictions,max_logit_diff,last_batch_rollout_diff
+control,0,3.814697265625e-06,7.450580596923828e-09
+distance,0,3.814697265625e-06,1.862645149230957e-08

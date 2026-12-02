@@ -1,0 +1,11 @@
+label,buffer,test,train,val
+AnnualCrop,97,455,2065,383
+Forest,112,394,2025,469
+HerbaceousVegetation,74,356,2142,428
+Highway,48,381,1759,312
+Industrial,47,364,1799,290
+Pasture,35,363,1395,207
+PermanentCrop,36,324,1864,276
+Residential,113,338,2062,487
+River,41,311,1817,331
+SeaLake,42,388,2247,323

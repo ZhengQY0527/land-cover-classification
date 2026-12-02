@@ -1,0 +1,7 @@
+condition,corrected,new_errors,paired_p
+block,2,2,1.0
+clean,4,1,0.375
+high,0,1,1.0
+low,1,1,1.0
+noise_block,4,5,1.0
+texture,3,4,1.0

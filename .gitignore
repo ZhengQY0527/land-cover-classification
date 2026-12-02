@@ -5,6 +5,10 @@
 __pycache__/
 *.py[cod]
 *.pt
+!/release_models/aid-cnn.pt
+!/release_models/aid-consensus.pt
+!/release_models/eurosat-standard.pt
+!/release_models/eurosat-geo-r.pt
 *.pth
 *.onnx
 *.zip

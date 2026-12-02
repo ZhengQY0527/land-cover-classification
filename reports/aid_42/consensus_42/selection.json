@@ -1,0 +1,22 @@
+{
+  "selected": "consensus",
+  "initial": {
+    "clean": 1224,
+    "focus_swaps": 9,
+    "texture8": 1001,
+    "texture16": 649,
+    "mean8": 1165,
+    "noise8": 1155,
+    "score": 0.6060747663551402
+  },
+  "best": {
+    "standard": [
+      0.6598798397863819,
+      1221
+    ],
+    "consensus": [
+      0.6660213618157543,
+      1225
+    ]
+  }
+}

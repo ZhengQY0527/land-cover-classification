@@ -1,0 +1,9 @@
+epoch,group,clean_hits,block_hits
+0,control,3941,3884
+0,distance,3941,3884
+1,control,3949,3872
+1,distance,3949,3872
+2,control,3952,3888
+2,distance,3951,3887
+3,control,3944,3892
+3,distance,3943,3888
